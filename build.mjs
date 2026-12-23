@@ -4,7 +4,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
-import { pages, site } from './src/content.mjs';
+import { pages, landings, site } from './src/content.mjs';
 import { render, simplePage } from './src/templates.mjs';
 
 const preview = process.argv.includes('--preview');
@@ -18,7 +18,7 @@ mkdirSync(out);
 for (const dir of ['css', 'js', 'img', 'fonts']) cpSync(`src/${dir}`, `${out}/${dir}`, { recursive: true });
 cpSync('static', out, { recursive: true, filter: (f) => !(preview && /(\.php|\.htaccess)$/.test(f)) });
 
-for (const [key, page] of Object.entries(pages)) write(`${page.path}index.html`, render(key, { root: rootFor(page.path), v, preview }));
+for (const [key, page] of Object.entries({ ...pages, ...landings })) write(`${page.path}index.html`, render(key, { root: rootFor(page.path), v, preview }));
 
 const r = site.reviewUrl.replace(/&/g, '&amp;');
 write('review/index.html', simplePage({ root: '../', v, title: 'Leave a review', h1: 'Opening Google reviews', text: 'If nothing happens, use the button.', extraHead: `<meta http-equiv="refresh" content="0; url=${r}">`, link: `<a class="btn review" href="${r}">Leave a Google review</a>` }));
@@ -32,4 +32,4 @@ if (preview) {
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(pages).map((p) => `<url><loc>${site.url}/${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
-console.log(`Built ${Object.keys(pages).length} pages into ${out}/`);
+console.log(`Built ${Object.keys(pages).length} pages and ${Object.keys(landings).length} ad pages into ${out}/`);

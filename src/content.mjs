@@ -108,3 +108,16 @@ export const services = {
     also: ['drains', 'gas', 'hotwater'],
   },
 };
+
+// Pages for Google Ads only. They are hidden from search results so they don't compete with the real pages.
+// Pete confirmed on 24 December 2026 that he always gives a price before he starts.
+export const landings = {
+  adPlumber: { path: 'quote/', title: 'Need a Plumber in Wagga? | Peter Taylor Plumbing & Gas', description: 'Call Pete on 0408 229 135 for a free quote. Over 40 years in plumbing and gas fitting, based in Lake Albert.',
+    h1: 'Need a plumber in Wagga Wagga?', intro: 'Call Pete. He has over 40 years in the trade and gives free quotes.', image: ['pete-clearing-drain', 'Pete clearing a blocked outdoor drain with a drain machine', '50% 40%'] },
+  adDrains: { path: 'quote/blocked-drains/', title: 'Blocked Drain in Wagga? | Peter Taylor Plumbing & Gas', description: 'Blocked drain or toilet in Wagga Wagga? Call Pete on 0408 229 135 for a free quote before any work starts.',
+    h1: 'Blocked drain in Wagga Wagga?', intro: 'Call Pete. He can clear it, then put a camera down to find out why it blocked.', image: ['pete-clearing-drain', 'Pete clearing a blocked outdoor drain with a drain machine', '50% 40%'] },
+  adGas: { path: 'quote/gas-fitter/', title: 'Need a Gas Fitter in Wagga? | Peter Taylor Plumbing & Gas', description: 'Licensed gas fitter in Wagga Wagga. Call Pete on 0408 229 135 for a free quote before any work starts.', gasLeakAlert: true,
+    h1: 'Need a gas fitter in Wagga Wagga?', intro: 'Call Pete. He is a licensed plumber and gas fitter for cooktops, heaters and gas pipes.', image: ['gas-cooktop', 'Pete working on a gas cooktop in a kitchen', '60% 40%'] },
+  adHotwater: { path: 'quote/hot-water/', title: 'No Hot Water in Wagga? | Peter Taylor Plumbing & Gas', description: 'No hot water in Wagga Wagga? Call Pete on 0408 229 135 for a free quote before any work starts.',
+    h1: 'No hot water in Wagga Wagga?', intro: 'Call Pete. He repairs and replaces hot water units, and gives free quotes.', image: ['hot-water-unit', 'Pete repairing an outdoor hot water unit', '55% 40%'] },
+};

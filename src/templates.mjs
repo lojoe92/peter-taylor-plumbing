@@ -1,4 +1,4 @@
-import { site, pages, quotes, services } from './content.mjs';
+import { site, pages, landings, quotes, services } from './content.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const call = (text) => `<a class="btn call" href="tel:${site.tel}">${text}</a>`;
@@ -10,12 +10,14 @@ const ratio = { 'pete-clearing-drain': 1067, 'drain-cable': 533, 'gas-valve': 10
 
 export function render(key, ctx) {
   const { root, v, preview } = ctx;
-  const page = pages[key];
+  const ad = landings[key];
+  const page = ad || pages[key];
   const to = (k) => `${root}${pages[k].path}` || './';
   const pic = (name, alt, { cls = '', sizes = '(max-width:860px) 100vw, 560px', pos = '', first = false } = {}) =>
     `<img${cls ? ` class="${cls}"` : ''} src="${root}img/${name}-800.webp" srcset="${root}img/${name}-480.webp 480w, ${root}img/${name}-800.webp 800w" sizes="${sizes}" width="800" height="${ratio[name]}" alt="${esc(alt)}"${pos ? ` style="object-position:${pos}"` : ''} ${first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
   const quote = (id) => `<figure><blockquote>“${esc(quotes[id][0])}”</blockquote><figcaption>${esc(quotes[id][1])}, Google review</figcaption></figure>`;
-  const proof = `<p class="proof"><a href="${to('reviews')}">${site.rating} from ${site.reviewCount} Google reviews</a>. <span class="nowrap">Licence No. ${site.licence}.</span></p>`;
+  const smallStars = `<span class="ministars" role="img" aria-label="5 out of 5 stars">${star.replace('width="44" height="44"', 'width="22" height="22"').repeat(5)}</span>`;
+  const proof = ad ? `<p class="proof">${smallStars}<strong>${site.rating} from ${site.reviewCount} Google reviews</strong></p>` : `<p class="proof"><a href="${to('reviews')}">${site.rating} from ${site.reviewCount} Google reviews</a>. <span class="nowrap">Licence No. ${site.licence}.</span></p>`;
   const links = ['drains', 'gas', 'hotwater', 'roof', 'reviews'].map((k) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${pages[k].nav}</a>`).join('');
 
   const hero = ({ h1, intro, image, big }) => `
@@ -29,17 +31,18 @@ ${proof}
 ${pic(image[0], image[1], { pos: image[2], first: true, sizes: '(max-width:860px) 100vw, 590px' })}
 </div></section>`;
 
+  const gasAlert = `<section class="alert"><p class="wrap"><strong>Smell gas right now?</strong> Don't use switches or flames. Get everyone outside, then call the gas leak line on <a class="nowrap" href="tel:1800427532">1800 427 532</a>, any time. If anyone is in danger, call <a href="tel:000">000</a>.</p></section>`;
+
   const form = `<div class="card">
 <form action="${root}send.php" method="post" data-enquiry>
-<h2>Can't call right now?</h2>
-<p>Send Pete a message and he can call you back.</p>
+${ad ? '<h2>Rather Pete called you?</h2>\n<p>Leave your number. It takes about 30 seconds.</p>' : "<h2>Can't call right now?</h2>\n<p>Send Pete a message and he can call you back.</p>"}
 <label>Your name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
 <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
-<label>What needs fixing?<textarea name="message" rows="3" maxlength="1500" required></textarea></label>
+<label>What needs fixing?<textarea name="message" rows="${ad ? 2 : 3}" maxlength="1500" required></textarea></label>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 <input name="started" type="hidden" value=""><input name="page" type="hidden" value="/${page.path}">
 <p class="error" role="alert" hidden></p>
-<button class="btn send" type="submit">Send to Pete</button>
+<button class="btn send" type="submit">${ad ? 'Ask Pete to call me' : 'Send to Pete'}</button>
 <p class="small">We only use your details to help with your enquiry. See our <a href="${to('privacy')}">privacy page</a>.</p>
 </form>
 <div class="done" tabindex="-1" hidden>
@@ -52,7 +55,23 @@ ${call(`Call ${site.phone}`)}
   const faq = ([q, a]) => `<details class="q" open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`;
 
   let body;
-  if (key === 'home') {
+  if (ad) {
+    const jobs = ['Blocked drains and toilets', 'Drain camera inspections', 'No hot water', 'New hot water units', 'Gas cooktops and heaters', 'Gas and water pipe repairs', 'Leaking taps and toilets', 'Metal roof and gutter repairs'];
+    const facts = [['Over 40 years', 'in plumbing and gas fitting'], ['Free quotes', 'before any work starts'], ['Licensed', `plumber and gas fitter, No.&nbsp;${site.licence}`], ['Local', 'based in Lake Albert, Wagga&nbsp;Wagga']];
+    const steps = [["Tell Pete what's wrong.", 'A quick description is enough.'], ['Get a free quote.', 'You know the price before he starts.'], ['Pete fixes it.', 'He comes fully equipped for the job.']];
+    body = `${hero({ h1: ad.h1.replace('Wagga Wagga', 'Wagga&nbsp;Wagga'), intro: ad.intro, image: ad.image })}
+${ad.gasLeakAlert ? gasAlert : ''}
+<section class="facts pale"><ul class="wrap">${facts.map(([a, b]) => `<li><strong>${a}</strong>${b}</li>`).join('')}</ul></section>
+<section class="band"><div class="wrap split">
+<div class="stack"><h2>Jobs Pete can sort out</h2><ul class="lines two">${jobs.map((x) => `<li>${x}</li>`).join('')}</ul><p>Not on the list? Call and ask. Pete will tell you straight away if it's a job for him.</p>${call(`Call ${site.phone}`)}</div>
+${form}
+</div></section>
+<section class="band pale"><div class="wrap"><h2>What Wagga locals say about Pete</h2><div class="quotes boxed">${['dean', 'monique', 'barry'].map(quote).join('')}</div></div></section>
+<section class="band"><div class="wrap split middle">
+${pic('pete-in-car', "Pete smiling from the driver's window", { cls: 'photo' })}
+<div class="stack"><h2>What happens when you call</h2><ol class="steps">${steps.map(([a, b]) => `<li><span><strong>${a}</strong> ${b}</span></li>`).join('')}</ol></div>
+</div></section>`;
+  } else if (key === 'home') {
     const job = (k, img, alt, text) => `<a class="job" href="${to(k)}">${pic(img, alt, { sizes: '(max-width:860px) 100vw, 370px' })}<strong>${pages[k].nav}</strong><span>${text}</span></a>`;
     body = `${hero({ h1: 'Plumber in Wagga&nbsp;Wagga', intro: 'Blocked drains, gas, hot water and repairs, done by Pete. He has over 40 years in the trade and gives free quotes.', image: ['pete-clearing-drain', 'Pete clearing a blocked outdoor drain with a drain machine', '50% 40%'], big: true })}
 <section class="band"><div class="wrap">
@@ -127,7 +146,7 @@ ${pic('pete-toolbox', 'Pete walking across a lawn with his toolbox', { pos: '50%
   } else {
     const s = services[key];
     body = `${hero({ h1: s.h1.replace('Wagga Wagga', 'Wagga&nbsp;Wagga'), intro: s.intro, image: s.image })}
-${s.gasLeakAlert ? `<section class="alert"><p class="wrap"><strong>Smell gas right now?</strong> Don't use switches or flames. Get everyone outside, then call the gas leak line on <a class="nowrap" href="tel:1800427532">1800 427 532</a>, any time. If anyone is in danger, call <a href="tel:000">000</a>.</p></section>` : ''}
+${s.gasLeakAlert ? gasAlert : ''}
 <section class="band"><div class="wrap split">
 <div class="stack"><h2>${s.signsTitle}</h2><ul class="lines">${s.signs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="stack"><h2>What Pete can do</h2>${s.does.map(([a, b]) => `<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}${call(`Call ${site.phone}`)}</div>
@@ -152,6 +171,7 @@ ${form}
   const data = services[key]
     ? { '@context': 'https://schema.org', '@type': 'Service', name: services[key].h1, url, areaServed: 'Wagga Wagga NSW', provider: { '@type': 'Plumber', '@id': `${site.url}/#business`, name: site.name, telephone: site.tel } }
     : business;
+  const mark = `<img src="${root}img/mark.webp" alt="" width="44" height="44"><span>Peter Taylor <small>Plumbing and Gas</small></span>`;
   const bar = key === 'reviews' ? review() : call(`Call ${site.phone}`);
 
   return `<!doctype html>
@@ -161,7 +181,7 @@ ${form}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-${preview ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${url}">`}
+${preview || ad ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${url}">`}
 <meta name="theme-color" content="#0B2F52">
 <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}css/site.css?v=${v}">
@@ -178,18 +198,22 @@ ${preview ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="${to('home')}"><img src="${root}img/mark.webp" alt="" width="44" height="44"><span>Peter Taylor <small>Plumbing and Gas</small></span></a>
-<nav class="nav" aria-label="Main">${links}</nav>
+${ad ? `<div class="brand">${mark}</div>` : `<a class="brand" href="${to('home')}">${mark}</a>`}
+${ad ? '' : `<nav class="nav" aria-label="Main">${links}</nav>`}
 <a class="btn call" href="tel:${site.tel}">Call ${site.phone}</a>
-<details class="menu"><summary>Menu</summary><nav aria-label="Phone menu">${links}</nav></details>
+${ad ? '' : `<details class="menu"><summary>Menu</summary><nav aria-label="Phone menu">${links}</nav></details>`}
 </div></header>
 <main id="main">${body}
 </main>
-<footer class="foot"><div class="wrap">
+${ad ? `<footer class="foot close"><div class="wrap">
+<h2>Ready to get it fixed?</h2>
+<a class="bigcall" href="tel:${site.tel}">Call Pete for a free quote <b>${site.phone}</b></a>
+<p>${site.name}, Lake Albert, Wagga Wagga NSW 2650. Licence No. ${site.licence}.<br><a href="${to('home')}">Full website</a> <a href="${to('privacy')}">Privacy</a></p>
+</div></footer>` : `<footer class="foot"><div class="wrap">
 <div><a class="num" href="tel:${site.tel}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a></div>
 <div>${site.name}<br>Lake Albert, Wagga Wagga NSW 2650<br>Licence No. ${site.licence}</div>
 <ul><li><a href="${to('drains')}">Blocked drains Wagga</a></li><li><a href="${to('gas')}">Gas fitter Wagga</a></li><li><a href="${to('hotwater')}">Hot water Wagga</a></li><li><a href="${to('roof')}">Roof repairs Wagga</a></li><li><a href="${to('reviews')}">Reviews</a></li><li><a href="${to('privacy')}">Privacy and cookies</a></li></ul>
-</div></footer>
+</div></footer>`}
 <div class="bar">${bar}</div>
 </body>
 </html>

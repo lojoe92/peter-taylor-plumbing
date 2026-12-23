@@ -14,6 +14,7 @@ A small, fast, plain website for a plumber in Wagga Wagga. Its only jobs are to 
 - **Reviews not to use:** the owner asked that some reviews never be quoted. Only use the quotes already in `src/content.mjs`, and ask before adding another.
 - **New photo:** save WebP files 480 and 800 pixels wide in `src/img` as `name-480.webp` and `name-800.webp`, then add the 800 version's height to `ratio` in `src/templates.mjs`.
 - **New service page:** add it to `pages` and `services` in `src/content.mjs`, then to the menu, footer and `also` lists.
+- **Google Ads pages:** `landings` in `src/content.mjs`, served under `/quote/`. They have no menu, are hidden from search and stay out of the sitemap. Don't block them in robots.txt, or Google Ads can't check them.
 
 ## Rules
 - Never invent facts, prices, reviews, response times or emergency hours. Ask first.
