@@ -75,7 +75,7 @@ ${call(`Call Pete on ${site.phone}`)}
 </div></section>
 <section class="band"><div class="wrap">
 <h2>What locals say</h2>
-<div class="quotes">${['dean', 'monique', 'dominik'].map(quote).join('')}</div>
+<div class="quotes">${['dean', 'monique', 'barry'].map(quote).join('')}</div>
 <div class="ask row"><p>Has Pete done a job for you?</p>${review()}</div>
 </div></section>
 <section class="band pale"><div class="wrap split">
@@ -121,7 +121,7 @@ ${pic('pete-toolbox', 'Pete walking across a lawn with his toolbox', { pos: '50%
 </div></section>
 <section class="band"><div class="wrap">
 <h2>${site.rating} from ${site.reviewCount} Google reviews</h2>
-<div class="quotes ruled">${['dean', 'monique', 'jeannine', 'dominik', 'barry', 'philipp'].map(quote).join('')}</div>
+<div class="quotes ruled">${['dean', 'monique', 'jeannine', 'barry'].map(quote).join('')}</div>
 </div></section>
 <section class="band pale"><div class="wrap row"><h2>Need a plumber?</h2>${call(`Call Pete on ${site.phone}`)}</div></section>`;
   } else {

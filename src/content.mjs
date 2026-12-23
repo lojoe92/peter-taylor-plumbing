@@ -20,9 +20,7 @@ export const quotes = {
   dean: ['Peter arrived at the time he said he would.', 'Dean Smith'],
   monique: ['Peter has helped us with all of our plumbing needs.', 'Monique Smith'],
   jeannine: ['…a shower that has been crook for years, in 5 minutes.', 'Jeannine Delemare'],
-  dominik: ['Peter did an excellent job fixing our gas heater.', 'Dominik Talebi'],
   barry: ['Very prompt service came when he said he would.', 'Barry Hutchinson'],
-  philipp: ['He was on time and fixed the gas issue very efficiently.', 'Philipp Messerer'],
   dean2: ['…he completed the job in the time he said he would…', 'Dean Smith'],
 };
 
@@ -68,7 +66,7 @@ export const services = {
       ['Repair gas pipes', 'He repairs water and gas pipes at homes around Wagga Wagga.'],
     ],
     image2: ['gas-valve', 'Pete adjusting a gas control valve'],
-    quote: 'dominik',
+    quote: 'monique',
     faqs: [['Can I connect a gas appliance myself?', "No. In NSW, gas fitting has to be done by someone licensed for it. Pete's licence number is 97697C."], costAnswer, suburbsAnswer],
     also: ['drains', 'hotwater'],
   },

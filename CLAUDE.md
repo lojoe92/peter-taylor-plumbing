@@ -11,6 +11,7 @@ A small, fast, plain website for a plumber in Wagga Wagga. Its only jobs are to 
 
 ## Common changes
 - **New Google reviews:** update `rating` and `reviewCount` in `src/content.mjs`. Quotes must be exact words from real reviews.
+- **Reviews not to use:** the owner asked that some reviews never be quoted. Only use the quotes already in `src/content.mjs`, and ask before adding another.
 - **New photo:** save WebP files 480 and 800 pixels wide in `src/img` as `name-480.webp` and `name-800.webp`, then add the 800 version's height to `ratio` in `src/templates.mjs`.
 - **New service page:** add it to `pages` and `services` in `src/content.mjs`, then to the menu, footer and `also` lists.
 

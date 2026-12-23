@@ -71,6 +71,7 @@ h3{font-size:22px;line-height:1.25;font-weight:800;color:var(--navy)}
 .middle{align-items:center}
 .lines li{padding:14px 0;border-top:1.5px solid var(--rule);font-weight:600;color:var(--navy)}
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
+.quotes.ruled{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .quotes.ruled figure{border-top:1.5px solid var(--rule);padding-top:22px}
 blockquote{font-size:25px;line-height:1.35;font-weight:600;color:var(--navy);margin-bottom:14px}
 .one blockquote{font-size:34px;line-height:1.25;font-weight:700;text-wrap:balance}
