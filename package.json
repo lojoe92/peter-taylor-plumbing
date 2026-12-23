@@ -1,0 +1,11 @@
+{
+  "name": "peter-taylor-plumbing",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --preview",
+    "test": "node build.mjs && node check.mjs && node build.mjs --preview && node check.mjs preview"
+  }
+}

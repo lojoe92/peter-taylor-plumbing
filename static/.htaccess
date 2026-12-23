@@ -1,0 +1,39 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Short link for texting to customers
+RewriteRule ^review/?$ https://search.google.com/local/writereview?placeid=ChIJ2aVkeaieGGsRSpX78iaiS-A [R=302,L,NE]
+# Old WordPress addresses
+RewriteRule ^index\.php(/.*)?$ / [R=301,L]
+RewriteRule ^(home|wp-login\.php|wp-admin.*|feed.*)/?$ / [R=301,L]
+# One address for the site: https and no www
+RewriteCond %{HTTP_HOST} ^www\.petertaylorplumbing\.com$ [NC]
+RewriteRule ^(.*)$ https://petertaylorplumbing.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^petertaylorplumbing\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://petertaylorplumbing.com/$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+# Keep any test address out of Google
+<If "%{HTTP_HOST} != 'petertaylorplumbing.com'">
+Header set X-Robots-Tag "noindex, nofollow"
+</If>
+<FilesMatch "\.(webp|jpg|png|woff2|css|js)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "public, max-age=300"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/xml image/svg+xml
+</IfModule>

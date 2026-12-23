@@ -1,0 +1,4 @@
+preview/
+node_modules/
+config.php
+.DS_Store

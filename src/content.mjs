@@ -1,0 +1,90 @@
+// All the facts and words for the site live here. Change them, then run: npm run build
+export const site = {
+  url: 'https://petertaylorplumbing.com',
+  name: 'Peter Taylor Plumbing and Gas',
+  phone: '0408 229 135',
+  tel: '+61408229135',
+  email: 'p_plumin@bigpond.net.au',
+  licence: '97697C',
+  analytics: 'G-ZEFS9E7VBF',
+  reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJ2aVkeaieGGsRSpX78iaiS-A',
+  mapUrl: 'https://www.google.com/maps?cid=16162189975918187850',
+  // Update these two when new Google reviews come in.
+  rating: '5.0',
+  reviewCount: 10,
+  suburbs: ['Lake Albert', 'Tatton', 'Kooringal', 'Bourkelands', 'Lloyd', 'Tolland', 'Turvey Park', 'Mount Austin', 'Glenfield Park', 'Central Wagga'],
+};
+
+// Exact words from real Google reviews. Never edit or invent these.
+export const quotes = {
+  dean: ['Peter arrived at the time he said he would.', 'Dean Smith'],
+  monique: ['Peter has helped us with all of our plumbing needs.', 'Monique Smith'],
+  jeannine: ['…a shower that has been crook for years, in 5 minutes.', 'Jeannine Delemare'],
+  dominik: ['Peter did an excellent job fixing our gas heater.', 'Dominik Talebi'],
+  barry: ['Very prompt service came when he said he would.', 'Barry Hutchinson'],
+  philipp: ['He was on time and fixed the gas issue very efficiently.', 'Philipp Messerer'],
+  dean2: ['…he completed the job in the time he said he would…', 'Dean Smith'],
+};
+
+export const pages = {
+  home: { path: '', nav: 'Home', title: 'Plumber Wagga Wagga | Peter Taylor Plumbing & Gas', description: "Local plumber and gas fitter in Wagga Wagga with over 40 years' experience. Drains, hot water, gas and repairs. Call Pete on 0408 229 135." },
+  drains: { path: 'blocked-drains-wagga/', nav: 'Blocked drains', title: 'Blocked Drains Wagga Wagga | Peter Taylor Plumbing', description: 'Blocked drain or toilet in Wagga Wagga? Pete clears it and can put a camera down to find the cause. Free quotes. Call 0408 229 135.' },
+  gas: { path: 'gas-fitter-wagga/', nav: 'Gas fitting', title: 'Gas Fitter Wagga Wagga | Peter Taylor Plumbing & Gas', description: 'Licensed gas fitter in Wagga Wagga for cooktops, heaters, barbecues and gas pipe repairs. Free quotes. Call Pete on 0408 229 135.' },
+  hotwater: { path: 'hot-water-wagga/', nav: 'Hot water', title: 'Hot Water Repairs Wagga Wagga | Peter Taylor Plumbing', description: 'No hot water in Wagga Wagga? Pete repairs, replaces and installs hot water units. Free quotes. Call 0408 229 135.' },
+  reviews: { path: 'reviews/', nav: 'Reviews', title: 'Reviews | Peter Taylor Plumbing & Gas, Wagga Wagga', description: 'Read what Wagga Wagga locals say about Peter Taylor Plumbing and Gas, or leave a Google review of your own.' },
+};
+
+const suburbsAnswer = ['Which suburbs does Pete cover?', 'He is based in Lake Albert and works across Wagga Wagga, including Tatton, Kooringal, Bourkelands, Tolland and Turvey Park.'];
+const costAnswer = ['How much will it cost?', 'It depends on the job. Call Pete, tell him what is happening, and he can give you a free quote.'];
+
+export const services = {
+  drains: {
+    h1: 'Blocked drains in Wagga Wagga',
+    intro: 'Toilet backing up or a drain overflowing? Call Pete. He can clear it, then put a camera down to find out why it blocked.',
+    image: ['drain-cable', 'Pete feeding a drain cable into an outdoor drain', '40% 40%'],
+    signsTitle: 'Signs of a blocked drain',
+    signs: ['Water drains slowly from the sink or shower', 'The toilet rises or gurgles when you flush', 'The outside drain overflows', 'There is a bad smell near a drain'],
+    does: [
+      ['Clear the blockage', 'He uses a drain machine that runs a steel cable down the pipe to break up what is stuck.'],
+      ['Look inside with a camera', 'A camera shows whether the cause is tree roots, a broken pipe or a build up, so you know what needs fixing.'],
+      ['Fix the pipe', 'If a pipe is damaged, Pete can quote you for the repair.'],
+    ],
+    image2: ['drain-machine', "Pete's drain machine beside an outdoor drain"],
+    quote: 'barry',
+    faqs: [costAnswer, ['What should I do until Pete arrives?', 'Stop using water in the house, including the washing machine and dishwasher. Keep children and pets away from any overflow.'], suburbsAnswer],
+    also: ['gas', 'hotwater'],
+  },
+  gas: {
+    h1: 'Gas fitter in Wagga Wagga',
+    intro: 'Cooktops, heaters, barbecues and gas pipes, repaired and connected by a licensed plumber and gas fitter.',
+    image: ['gas-cooktop', 'Pete working on a gas cooktop in a kitchen', '60% 40%'],
+    gasLeakAlert: true,
+    signsTitle: 'Call Pete when',
+    signs: ['A burner has a weak or yellow flame', 'The gas heater will not start or stay lit', 'You need a cooktop or barbecue connected', 'You want a gas pipe repaired or moved'],
+    does: [
+      ['Repair gas appliances', 'Cooktops, heaters and barbecue connections that have stopped working properly.'],
+      ['Connect new ones', 'Bought a new cooktop or heater? Pete can connect it to your gas.'],
+      ['Repair gas pipes', 'He repairs water and gas pipes at homes around Wagga Wagga.'],
+    ],
+    image2: ['gas-valve', 'Pete adjusting a gas control valve'],
+    quote: 'dominik',
+    faqs: [['Can I connect a gas appliance myself?', "No. In NSW, gas fitting has to be done by someone licensed for it. Pete's licence number is 97697C."], costAnswer, suburbsAnswer],
+    also: ['drains', 'hotwater'],
+  },
+  hotwater: {
+    h1: 'Hot water repairs in Wagga Wagga',
+    intro: 'No hot water, or a unit that leaks? Call Pete. He repairs and installs hot water units.',
+    image: ['hot-water-unit', 'Pete repairing an outdoor hot water unit', '55% 40%'],
+    signsTitle: 'Signs your unit needs work',
+    signs: ['There is no hot water at all', 'It runs out faster than it used to', 'Water is pooling around the unit', 'The water is rusty or discoloured'],
+    does: [
+      ['Find the fault', 'He checks the unit and tells you whether a repair makes sense.'],
+      ['Repair it', 'Many faults come down to a single part, such as a valve or thermostat.'],
+      ['Replace it', 'If the unit is finished, Pete can quote for a new one and install it.'],
+    ],
+    image2: ['gas-valve', 'Pete adjusting the valve on a hot water unit'],
+    quote: 'dean2',
+    faqs: [['Should I repair or replace it?', 'It depends on the age of the unit and the fault. A leaking tank usually means a replacement, while a faulty valve can often be repaired.'], costAnswer, suburbsAnswer],
+    also: ['drains', 'gas'],
+  },
+};
