@@ -16,7 +16,7 @@ export function render(key, ctx) {
     `<img${cls ? ` class="${cls}"` : ''} src="${root}img/${name}-800.webp" srcset="${root}img/${name}-480.webp 480w, ${root}img/${name}-800.webp 800w" sizes="${sizes}" width="800" height="${ratio[name]}" alt="${esc(alt)}"${pos ? ` style="object-position:${pos}"` : ''} ${first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
   const quote = (id) => `<figure><blockquote>“${esc(quotes[id][0])}”</blockquote><figcaption>${esc(quotes[id][1])}, Google review</figcaption></figure>`;
   const proof = `<p class="proof"><a href="${to('reviews')}">${site.rating} from ${site.reviewCount} Google reviews</a>. <span class="nowrap">Licence No. ${site.licence}.</span></p>`;
-  const links = ['drains', 'gas', 'hotwater', 'reviews'].map((k) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${pages[k].nav}</a>`).join('');
+  const links = ['drains', 'gas', 'hotwater', 'roof', 'reviews'].map((k) => `<a href="${to(k)}"${k === key ? ' aria-current="page"' : ''}>${pages[k].nav}</a>`).join('');
 
   const hero = ({ h1, intro, image, big }) => `
 <section class="hero${big ? ' big' : ''}"><div class="inner">
@@ -62,7 +62,7 @@ ${job('drains', 'drain-machine', 'Drain machine with its cable running into an o
 ${job('gas', 'gas-cooktop', 'Pete working on a gas cooktop in a kitchen', 'Cooktops, heaters, barbecues and gas pipe repairs, by a licensed plumber and gas fitter.')}
 ${job('hotwater', 'hot-water-unit', 'Pete repairing an outdoor hot water unit', 'No hot water, leaking units and replacements. Pete repairs and installs hot water units.')}
 </div>
-<p class="also">He also does leaking taps and toilets, water pipe repairs, guttering, roof repairs, and the plumbing for kitchen and bathroom renovations. Not sure if it's a job for Pete? <a href="tel:${site.tel}"><b>Call and ask</b></a>.</p>
+<p class="also">He also does leaking taps and toilets, water pipe repairs, <a href="${to('roof')}"><b>roof repairs and guttering</b></a>, and the plumbing for kitchen and bathroom renovations. Not sure if it's a job for Pete? <a href="tel:${site.tel}"><b>Call and ask</b></a>.</p>
 </div></section>
 <section class="band pale"><div class="wrap split middle">
 ${pic('pete-in-car', "Pete smiling from the driver's window", { cls: 'photo' })}
@@ -137,7 +137,7 @@ ${pic(s.image2[0], s.image2[1], { cls: 'photo' })}
 <div class="one">${quote(s.quote)}<p><a href="${to('reviews')}"><b>Read more reviews</b></a></p></div>
 </div></section>
 <section class="band"><div class="wrap split">
-<div class="stack"><h2>Common questions</h2><div>${s.faqs.map(faq).join('')}</div><p>Pete also does ${s.also.map((k) => `<a href="${to(k)}"><b>${pages[k].nav.toLowerCase()}</b></a>`).join(' and ')}.</p></div>
+<div class="stack"><h2>Common questions</h2><div>${s.faqs.map(faq).join('')}</div><p>Pete also does ${s.also.map((k) => `<a href="${to(k)}"><b>${pages[k].nav.toLowerCase()}</b></a>`).join(', ').replace(/, (?=[^,]*$)/, ' and ')}.</p></div>
 ${form}
 </div></section>`;
   }
@@ -188,7 +188,7 @@ ${preview ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <footer class="foot"><div class="wrap">
 <div><a class="num" href="tel:${site.tel}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a></div>
 <div>${site.name}<br>Lake Albert, Wagga Wagga NSW 2650<br>Licence No. ${site.licence}</div>
-<ul><li><a href="${to('drains')}">Blocked drains Wagga</a></li><li><a href="${to('gas')}">Gas fitter Wagga</a></li><li><a href="${to('hotwater')}">Hot water Wagga</a></li><li><a href="${to('reviews')}">Reviews</a></li><li><a href="${to('privacy')}">Privacy and cookies</a></li></ul>
+<ul><li><a href="${to('drains')}">Blocked drains Wagga</a></li><li><a href="${to('gas')}">Gas fitter Wagga</a></li><li><a href="${to('hotwater')}">Hot water Wagga</a></li><li><a href="${to('roof')}">Roof repairs Wagga</a></li><li><a href="${to('reviews')}">Reviews</a></li><li><a href="${to('privacy')}">Privacy and cookies</a></li></ul>
 </div></footer>
 <div class="bar">${bar}</div>
 </body>

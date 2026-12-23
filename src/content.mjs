@@ -29,6 +29,7 @@ export const pages = {
   drains: { path: 'blocked-drains-wagga/', nav: 'Blocked drains', title: 'Blocked Drains Wagga Wagga | Peter Taylor Plumbing', description: 'Blocked drain or toilet in Wagga Wagga? Pete clears it and can put a camera down to find the cause. Free quotes. Call 0408 229 135.' },
   gas: { path: 'gas-fitter-wagga/', nav: 'Gas fitting', title: 'Gas Fitter Wagga Wagga | Peter Taylor Plumbing & Gas', description: 'Licensed gas fitter in Wagga Wagga for cooktops, heaters, barbecues and gas pipe repairs. Free quotes. Call Pete on 0408 229 135.' },
   hotwater: { path: 'hot-water-wagga/', nav: 'Hot water', title: 'Hot Water Repairs Wagga Wagga | Peter Taylor Plumbing', description: 'No hot water in Wagga Wagga? Pete repairs, replaces and installs hot water units. Free quotes. Call 0408 229 135.' },
+  roof: { path: 'roof-repairs-wagga/', nav: 'Roof repairs', title: 'Roof and Gutter Repairs Wagga | Peter Taylor Plumbing', description: 'Leaking metal roof or overflowing gutters in Wagga Wagga? Pete repairs and replaces roofing and guttering. Free quotes. Call 0408 229 135.' },
   reviews: { path: 'reviews/', nav: 'Reviews', title: 'Reviews | Peter Taylor Plumbing & Gas, Wagga Wagga', description: 'Read what Wagga Wagga locals say about Peter Taylor Plumbing and Gas, or leave a Google review of your own.' },
   privacy: { path: 'privacy/', nav: 'Privacy', title: 'Privacy and Cookies | Peter Taylor Plumbing & Gas', description: 'What this website collects when you send a message or visit, how cookies and Google Analytics are used, and how to ask about your details.' },
 };
@@ -51,7 +52,7 @@ export const services = {
     image2: ['drain-machine', "Pete's drain machine beside an outdoor drain"],
     quote: 'barry',
     faqs: [costAnswer, ['What should I do until Pete arrives?', 'Stop using water in the house, including the washing machine and dishwasher. Keep children and pets away from any overflow.'], suburbsAnswer],
-    also: ['gas', 'hotwater'],
+    also: ['gas', 'hotwater', 'roof'],
   },
   gas: {
     h1: 'Gas fitter in Wagga Wagga',
@@ -68,7 +69,7 @@ export const services = {
     image2: ['gas-valve', 'Pete adjusting a gas control valve'],
     quote: 'monique',
     faqs: [['Can I connect a gas appliance myself?', "No. In NSW, gas fitting has to be done by someone licensed for it. Pete's licence number is 97697C."], costAnswer, suburbsAnswer],
-    also: ['drains', 'hotwater'],
+    also: ['drains', 'hotwater', 'roof'],
   },
   hotwater: {
     h1: 'Hot water repairs in Wagga Wagga',
@@ -84,6 +85,27 @@ export const services = {
     image2: ['gas-valve', 'Pete adjusting the valve on a hot water unit'],
     quote: 'dean2',
     faqs: [['Should I repair or replace it?', 'It depends on the age of the unit and the fault. A leaking tank usually means a replacement, while a faulty valve can often be repaired.'], costAnswer, suburbsAnswer],
-    also: ['drains', 'gas'],
+    also: ['drains', 'gas', 'roof'],
+  },
+  // Confirmed on his old site: repair and replacement of leaking metal roofing, and guttering installation, maintenance and repairs.
+  // Gutter cleaning and tiled roofs are not confirmed, so don't promise them.
+  roof: {
+    h1: 'Roof and gutter repairs in Wagga Wagga',
+    intro: 'Metal roof leaking, or gutters spilling over? Call Pete. He repairs and replaces metal roofing and guttering.',
+    image: ['pete-toolbox', 'Pete walking across a lawn with his toolbox', '50% 22%'],
+    signsTitle: 'Signs you need a repair',
+    signs: ['There is a new stain on the ceiling after rain', 'Water drips inside when it rains', 'Gutters overflow or leak at the joins', 'Gutters are rusty, sagging or pulling away'],
+    does: [
+      ['Repair a leaking metal roof', 'He repairs metal roofing that lets water in.'],
+      ['Replace damaged roofing', "If the metal is too far gone to repair, he can quote to replace it."],
+      ['Fix or fit gutters', 'He repairs and maintains guttering, and installs new gutters when the old ones are finished.'],
+    ],
+    image2: ['pete-in-car', "Pete smiling from the driver's window"],
+    quote: 'dean',
+    faqs: [
+      ['What should I do if the roof is leaking now?', "Put a bucket under the drip and move furniture out of the way. Stay off the roof, especially when it's wet. If water is near lights or power points, don't touch them, and call an electrician."],
+      ['Does Pete work on tiled roofs?', "He repairs and replaces metal roofing. If yours is tiled, call and ask him first."],
+      costAnswer, suburbsAnswer],
+    also: ['drains', 'gas', 'hotwater'],
   },
 };

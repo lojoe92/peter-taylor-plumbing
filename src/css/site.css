@@ -102,9 +102,8 @@ textarea{resize:vertical}
 .foot li a{display:inline-block;padding:4px 0}
 .bar{display:none}
 
-@media (max-width:860px){
-:root{--gutter:20px;--band:52px}
-h2{font-size:33px;line-height:1.1}
+/* Tablets and phones: menu button and call bar */
+@media (max-width:1120px){
 .nav,.top .btn{display:none}
 .top{padding:10px 20px;position:relative}
 .top .wrap{flex-wrap:wrap}
@@ -115,6 +114,12 @@ h2{font-size:33px;line-height:1.1}
 .menu summary{cursor:pointer;font-weight:700;padding:12px 4px;list-style:none}
 .menu summary::-webkit-details-marker{display:none}
 .menu a{display:block;padding:12px 4px;font-weight:600}
+.bar{display:block;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar .btn{display:block;font-size:21px;border-radius:8px}
+}
+@media (max-width:860px){
+:root{--gutter:20px;--band:52px}
+h2{font-size:33px;line-height:1.1}
 .hero .inner,.split,.three,.quotes{grid-template-columns:minmax(0,1fr)}
 .hero .words{padding:48px 20px 52px}
 .hero img{min-height:0;height:auto;aspect-ratio:1/1;max-height:460px}
@@ -122,8 +127,6 @@ h2{font-size:33px;line-height:1.1}
 .one blockquote{font-size:29px}
 .card{padding:24px}
 .foot{padding-bottom:40px}
-.bar{display:block;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
-.bar .btn{display:block;font-size:21px;border-radius:8px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.bar,.menu,form{display:none}}
