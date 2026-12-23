@@ -32,6 +32,7 @@ export const pages = {
   gas: { path: 'gas-fitter-wagga/', nav: 'Gas fitting', title: 'Gas Fitter Wagga Wagga | Peter Taylor Plumbing & Gas', description: 'Licensed gas fitter in Wagga Wagga for cooktops, heaters, barbecues and gas pipe repairs. Free quotes. Call Pete on 0408 229 135.' },
   hotwater: { path: 'hot-water-wagga/', nav: 'Hot water', title: 'Hot Water Repairs Wagga Wagga | Peter Taylor Plumbing', description: 'No hot water in Wagga Wagga? Pete repairs, replaces and installs hot water units. Free quotes. Call 0408 229 135.' },
   reviews: { path: 'reviews/', nav: 'Reviews', title: 'Reviews | Peter Taylor Plumbing & Gas, Wagga Wagga', description: 'Read what Wagga Wagga locals say about Peter Taylor Plumbing and Gas, or leave a Google review of your own.' },
+  privacy: { path: 'privacy/', nav: 'Privacy', title: 'Privacy and Cookies | Peter Taylor Plumbing & Gas', description: 'What this website collects when you send a message or visit, how cookies and Google Analytics are used, and how to ask about your details.' },
 };
 
 const suburbsAnswer = ['Which suburbs does Pete cover?', 'He is based in Lake Albert and works across Wagga Wagga, including Tatton, Kooringal, Bourkelands, Tolland and Turvey Park.'];

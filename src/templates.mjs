@@ -40,7 +40,7 @@ ${pic(image[0], image[1], { pos: image[2], first: true, sizes: '(max-width:860px
 <input name="started" type="hidden" value=""><input name="page" type="hidden" value="/${page.path}">
 <p class="error" role="alert" hidden></p>
 <button class="btn send" type="submit">Send to Pete</button>
-<p class="small">Your details are only used to reply to you.</p>
+<p class="small">We only use your details to help with your enquiry. See our <a href="${to('privacy')}">privacy page</a>.</p>
 </form>
 <div class="done" tabindex="-1" hidden>
 <h2>${preview ? 'Preview only' : 'Sent to Pete'}</h2>
@@ -85,6 +85,27 @@ ${call(`Call Pete on ${site.phone}`)}
 <ul class="suburbs">${site.suburbs.map((s) => `<li>${s}</li>`).join('')}</ul>
 </div>
 ${form}
+</div></section>`;
+  } else if (key === 'privacy') {
+    // Keep this true: if the form, email service or tracking changes, change these words and the date.
+    body = `
+<section class="band"><div class="wrap"><div class="stack policy">
+<h1>Privacy and cookies</h1>
+<p>This page explains what happens to your details when you use this website, which is run by ${site.name}. Last updated 23 December 2026.</p>
+<h2>When you send a message</h2>
+<p>The form asks for your name, phone number and what needs fixing. We use these to reply to you, quote and do the work. We don't sell them or add you to a mailing list.</p>
+<p>Your message is emailed to us through Brevo, an email service based in France, so it may be stored overseas. A copy is also kept on our web server in case the email fails. That copy is deleted after about a year.</p>
+<p>To stop spam, the form also keeps a scrambled version of your internet address for a short time.</p>
+<h2>When you visit</h2>
+<p>We use Google Analytics to see how many people visit, which pages they read, and whether they tap to call, send the form or open our review link. It sets cookies, which are small files saved by your browser, and collects things like your device type, rough location and how you found us. We also use it to see how well our Google ads work. We don't send Google your name, phone number or message.</p>
+<p>Google may store this information overseas. Read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+<h2>Turning cookies off</h2>
+<p>You can block or delete cookies in your browser settings, or install <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's Analytics opt-out add-on</a>. This website works the same without them.</p>
+<h2>Other websites</h2>
+<p>If you leave a review, you do that on Google, and Google's privacy policy applies.</p>
+<h2>Your details</h2>
+<p>To see, correct or delete the details we hold about you, or to raise a concern, email <a href="mailto:${site.email}">${site.email}</a> or call <a class="nowrap" href="tel:${site.tel}">${site.phone}</a>.</p>
+</div>
 </div></section>`;
   } else if (key === 'reviews') {
     body = `
@@ -167,7 +188,7 @@ ${preview ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <footer class="foot"><div class="wrap">
 <div><a class="num" href="tel:${site.tel}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a></div>
 <div>${site.name}<br>Lake Albert, Wagga Wagga NSW 2650<br>Licence No. ${site.licence}</div>
-<ul><li><a href="${to('drains')}">Blocked drains Wagga</a></li><li><a href="${to('gas')}">Gas fitter Wagga</a></li><li><a href="${to('hotwater')}">Hot water Wagga</a></li><li><a href="${to('reviews')}">Reviews</a></li></ul>
+<ul><li><a href="${to('drains')}">Blocked drains Wagga</a></li><li><a href="${to('gas')}">Gas fitter Wagga</a></li><li><a href="${to('hotwater')}">Hot water Wagga</a></li><li><a href="${to('reviews')}">Reviews</a></li><li><a href="${to('privacy')}">Privacy and cookies</a></li></ul>
 </div></footer>
 <div class="bar">${bar}</div>
 </body>

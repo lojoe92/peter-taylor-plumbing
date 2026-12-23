@@ -88,6 +88,19 @@ if (count($recent) >= 5) {
 $recent[] = time();
 @file_put_contents($limit, json_encode($recent), LOCK_EX);
 
+// Tidy up: saved enquiries go after about a year, spam limits after a day.
+$oldest = date('Y-m', strtotime('first day of -12 months'));
+foreach (glob("$store/*.jsonl") ?: [] as $f) {
+    if (basename($f, '.jsonl') < $oldest) {
+        @unlink($f);
+    }
+}
+foreach (glob("$store/limit-*.json") ?: [] as $f) {
+    if (filemtime($f) < time() - 86400) {
+        @unlink($f);
+    }
+}
+
 // Keep a copy first, so an enquiry is never lost if email is down.
 $when = (new DateTimeImmutable('now', new DateTimeZone('Australia/Sydney')))->format('Y-m-d H:i');
 $enquiry = ['when' => $when, 'name' => $name, 'phone' => $phone, 'message' => $message, 'page' => $page];

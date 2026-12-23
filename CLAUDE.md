@@ -22,6 +22,7 @@ A small, fast, plain website for a plumber in Wagga Wagga. Its only jobs are to 
 - Keep first load under 300 KB. No frameworks, sliders, page builders or tracking beyond the Analytics already there.
 - No star rating markup: Google doesn't allow businesses to mark up reviews of themselves for stars.
 - Never commit keys. The real settings are in `private_html/config.php` on the server.
+- The privacy page must stay true. If the form, email service, tracking or how long enquiries are kept changes, update it and its date.
 - Don't make near identical suburb pages.
 
 ## The form
