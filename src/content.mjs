@@ -61,8 +61,8 @@ export const services = {
     signsTitle: 'Call Pete when',
     signs: ['A burner has a weak or yellow flame', 'The gas heater will not start or stay lit', 'You need a cooktop or barbecue connected', 'You want a gas pipe repaired or moved'],
     does: [
-      ['Repair gas appliances', 'Cooktops, heaters and barbecue connections that have stopped working properly.'],
-      ['Connect new ones', 'Bought a new cooktop or heater? Pete can connect it to your gas.'],
+      ['Repair gas appliances', 'Cooktops, heaters and hot water units that have stopped working properly.'],
+      ['Connect new ones', 'Bought a new cooktop or hot water unit? Pete can connect it to your gas.'],
       ['Repair gas pipes', 'He repairs water and gas pipes at homes around Wagga Wagga.'],
     ],
     image2: ['gas-valve', 'Pete adjusting a gas control valve'],
