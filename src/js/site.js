@@ -5,7 +5,8 @@
   function gtag() { w.dataLayer.push(arguments); }
 
   // Google Analytics loads after the page is ready, so it never slows down the first view.
-  if (cfg.ga) {
+  // Only on the real domain, so testing never ends up in the numbers.
+  if (cfg.ga && /(^|\.)petertaylorplumbing\.com$/.test(location.hostname)) {
     gtag('js', new Date());
     gtag('config', cfg.ga);
     w.addEventListener('load', function () {
