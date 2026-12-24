@@ -1,24 +1,26 @@
 Options -Indexes
+DirectorySlash Off
 ErrorDocument 404 /404.html
 AddType image/webp .webp
 AddType font/woff2 .woff2
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Cloudways passes requests to Apache over plain http, so every redirect names https itself.
+# Turning http into https is done by Cloudways (Enable HTTPS). Don't add that rule here: it can loop.
+# One address for the site: no www
+RewriteCond %{HTTP_HOST} ^www\.petertaylorplumbing\.com$ [NC]
+RewriteRule ^(.*)$ https://petertaylorplumbing.com/$1 [R=301,L]
 # Short link for texting to customers
 RewriteRule ^review/?$ https://search.google.com/local/writereview?placeid=ChIJ2aVkeaieGGsRSpX78iaiS-A [R=302,L,NE]
 # Addresses people and bots guess that were never real pages
-RewriteRule ^(contact|contact-us|locations?)/?$ / [R=301,L]
+RewriteRule ^(contact|contact-us|locations?)/?$ https://%{HTTP_HOST}/ [R=301,L]
 # Old WordPress addresses
-RewriteRule ^index\.php(/.*)?$ / [R=301,L]
-RewriteRule ^(home|wp-login\.php|wp-admin.*|feed.*)/?$ / [R=301,L]
-# One address for the site: https and no www
-RewriteCond %{HTTP_HOST} ^www\.petertaylorplumbing\.com$ [NC]
-RewriteRule ^(.*)$ https://petertaylorplumbing.com/$1 [R=301,L]
-RewriteCond %{HTTP_HOST} ^petertaylorplumbing\.com$ [NC]
-RewriteCond %{HTTPS} !=on
-RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-RewriteRule ^(.*)$ https://petertaylorplumbing.com/$1 [R=301,L]
+RewriteRule ^index\.php(/.*)?$ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^(home|wp-login\.php|wp-admin.*|feed.*)/?$ https://%{HTTP_HOST}/ [R=301,L]
+# Add the missing slash at the end of page addresses
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
