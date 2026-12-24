@@ -58,7 +58,6 @@ export const services = {
     h1: 'Gas fitter in Wagga Wagga',
     intro: 'Cooktops, heaters, barbecues and gas pipes, repaired and connected by a licensed plumber and gas fitter.',
     image: ['gas-cooktop', 'Pete working on a gas cooktop in a kitchen', '60% 40%'],
-    gasLeakAlert: true,
     signsTitle: 'Call Pete when',
     signs: ['A burner has a weak or yellow flame', 'The gas heater will not start or stay lit', 'You need a cooktop or barbecue connected', 'You want a gas pipe repaired or moved'],
     does: [
