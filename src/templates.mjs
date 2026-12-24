@@ -73,7 +73,7 @@ ${pic('pete-in-car', "Pete smiling from the driver's window", { cls: 'photo' })}
 </div></section>`;
   } else if (key === 'home') {
     const job = (k, img, alt, text) => `<a class="job" href="${to(k)}">${pic(img, alt, { sizes: '(max-width:860px) 100vw, 370px' })}<strong>${pages[k].nav}</strong><span>${text}</span></a>`;
-    body = `${hero({ h1: 'Plumber in Wagga&nbsp;Wagga', intro: 'Blocked drains, gas, hot water and repairs, done by Pete. He has over 40 years in the trade and gives free quotes.', image: ['pete-clearing-drain', 'Pete clearing a blocked outdoor drain with a drain machine', '50% 40%'], big: true })}
+    body = `${hero({ h1: 'Plumber in Wagga&nbsp;Wagga', intro: 'All your maintenance plumbing needs, including leaking pipes and blocked drains. Pete has over 40 years in the trade and gives free quotes.', image: ['pete-clearing-drain', 'Pete clearing a blocked outdoor drain with a drain machine', '50% 40%'], big: true })}
 <section class="band"><div class="wrap">
 <h2>What do you need fixed?</h2>
 <div class="three">
