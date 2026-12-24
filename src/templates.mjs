@@ -73,7 +73,7 @@ ${pic('pete-in-car', "Pete smiling from the driver's window", { cls: 'photo' })}
 </div></section>`;
   } else if (key === 'home') {
     const job = (k, img, alt, text) => `<a class="job" href="${to(k)}">${pic(img, alt, { sizes: '(max-width:860px) 100vw, 370px' })}<strong>${pages[k].nav}</strong><span>${text}</span></a>`;
-    body = `${hero({ h1: 'Plumber in Wagga&nbsp;Wagga', intro: 'All your maintenance plumbing needs, including leaking pipes and blocked drains. Pete has over 40 years in the trade and gives free quotes.', image: ['pete-clearing-drain', 'Pete clearing a blocked outdoor drain with a drain machine', '50% 40%'], big: true })}
+    body = `${hero({ h1: 'Plumber in Wagga&nbsp;Wagga', intro: 'All your maintenance plumbing needs, including leaking pipes, blocked drains, gas, hot water and repairs. Pete has over 40 years in the trade and gives free quotes.', image: ['pete-clearing-drain', 'Pete clearing a blocked outdoor drain with a drain machine', '50% 40%'], big: true })}
 <section class="band"><div class="wrap">
 <h2>What do you need fixed?</h2>
 <div class="three">
@@ -81,7 +81,7 @@ ${job('drains', 'drain-machine', 'Drain machine with its cable running into an o
 ${job('gas', 'gas-cooktop', 'Pete working on a gas cooktop in a kitchen', 'Cooktops, heaters, barbecues and gas pipe repairs, by a licensed plumber and gas fitter.')}
 ${job('hotwater', 'hot-water-unit', 'Pete repairing an outdoor hot water unit', 'No hot water, leaking units and replacements. Pete repairs and installs hot water units.')}
 </div>
-<p class="also">He also does leaking taps and toilets, water pipe repairs, <a href="${to('roof')}"><b>roof repairs and guttering</b></a>, and the plumbing for kitchen and bathroom renovations. Not sure if it's a job for Pete? <a href="tel:${site.tel}"><b>Call and ask</b></a>.</p>
+<p class="also">He also supplies and installs new tapware, and does leaking taps and toilets, water pipe repairs, <a href="${to('roof')}"><b>roof repairs and guttering</b></a>, and the plumbing for kitchen and bathroom renovations. Not sure if it's a job for Pete? <a href="tel:${site.tel}"><b>Call and ask</b></a>.</p>
 </div></section>
 <section class="band pale"><div class="wrap split middle">
 ${pic('pete-in-car', "Pete smiling from the driver's window", { cls: 'photo' })}
