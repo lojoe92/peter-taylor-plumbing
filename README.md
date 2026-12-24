@@ -11,7 +11,7 @@ npm run preview   # build the preview into preview/
 Every push to `main` updates the preview on GitHub Pages. The preview is hidden from Google and its form sends nothing.
 
 ## Putting it live on Cloudways
-1. Add a **Custom PHP** application on the server, with PHP 8.3.
+1. Add a **Custom PHP** application on the server, with PHP 8.4 and the **Hybrid Stack** (the site needs .htaccess).
 2. In **Deployment via Git**, connect this repository, branch `main`, deployment path `public_html`.
 3. In **Application Settings**, set the webroot to `public_html/public`.
 4. Copy `private/config.example.php` to `private_html/config.php` on the server and fill it in.
