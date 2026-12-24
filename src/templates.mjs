@@ -81,7 +81,7 @@ ${job('drains', 'drain-machine', 'Drain machine with its cable running into an o
 ${job('gas', 'gas-cooktop', 'Pete working on a gas cooktop in a kitchen', 'Cooktops, heaters, barbecues and gas pipe repairs, by a licensed plumber and gas fitter.')}
 ${job('hotwater', 'hot-water-unit', 'Pete repairing an outdoor hot water unit', 'No hot water, leaking units and replacements. Pete repairs and installs hot water units.')}
 </div>
-<p class="also">He also supplies and installs new tapware, and does leaking taps and toilets, water pipe repairs, <a href="${to('roof')}"><b>roof repairs and guttering</b></a>, and the plumbing for kitchen and bathroom renovations. Not sure if it's a job for Pete? <a href="tel:${site.tel}"><b>Call and ask</b></a>.</p>
+<p class="also">Pete can also update your bathroom and kitchen tapware and fixtures, supplied and installed, and replace toilets. He fixes leaking taps, toilets and water pipes, and does <a href="${to('roof')}"><b>roof repairs and guttering</b></a> and the plumbing for kitchen and bathroom renovations. Not sure if it's a job for Pete? <a href="tel:${site.tel}"><b>Call and ask</b></a>.</p>
 </div></section>
 <section class="band pale"><div class="wrap split middle">
 ${pic('pete-in-car', "Pete smiling from the driver's window", { cls: 'photo' })}
