@@ -87,7 +87,7 @@ ${job('hotwater', 'hot-water-unit', 'Pete repairing an outdoor hot water unit', 
 ${pic('pete-in-car', "Pete smiling from the driver's window", { cls: 'photo' })}
 <div class="stack">
 <h2>Meet Pete</h2>
-<p>Peter Taylor has worked in plumbing and gas fitting for over 40 years, and has spent more than 20 of those helping people around Wagga Wagga. He's based in Lake Albert.</p>
+<p>Peter Taylor has worked in plumbing and gas fitting for over 40 years, and has spent more than 25 years of that helping people around Wagga Wagga. He's based in Lake Albert.</p>
 <p>He comes fully equipped, and takes on jobs from a dripping tap to a new hot water unit.</p>
 ${call(`Call Pete on ${site.phone}`)}
 </div>
