@@ -37,6 +37,8 @@ export const pages = {
 const suburbsAnswer = ['Which suburbs does Pete cover?', 'He is based in Lake Albert and works across Wagga Wagga, including Tatton, Kooringal, Bourkelands, Tolland and Turvey Park.'];
 const costAnswer = ['How much will it cost?', 'It depends on the job. Call Pete, tell him what is happening, and he can give you a free quote.'];
 
+// Confirmed 24 December 2026: he services and repairs evaporative coolers but doesn't install them, and doesn't work on other air conditioning.
+// He puts in new sprinkler systems and repairs existing ones. Both are on the home page.
 export const services = {
   drains: {
     h1: 'Blocked drains in Wagga Wagga',

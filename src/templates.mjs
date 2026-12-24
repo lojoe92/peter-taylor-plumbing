@@ -81,6 +81,10 @@ ${job('drains', 'drain-machine', 'Drain machine with its cable running into an o
 ${job('gas', 'gas-cooktop', 'Pete working on a gas cooktop in a kitchen', 'Cooktops, heaters, barbecues and gas pipe repairs, by a licensed plumber and gas fitter.')}
 ${job('hotwater', 'hot-water-unit', 'Pete repairing an outdoor hot water unit', 'No hot water, leaking units and replacements. Pete repairs and installs hot water units.')}
 </div>
+<div class="more">
+<div><h3>Evaporative coolers</h3><p>Pete services and repairs evaporative coolers. He doesn't install new ones.</p></div>
+<div><h3>Sprinkler systems</h3><p>Need a new sprinkler system, or the old one fixed? Pete does both.</p></div>
+</div>
 <p class="also">Pete can also update your bathroom and kitchen tapware and fixtures, supplied and installed, and replace toilets. He fixes leaking taps, toilets and water pipes, and does <a href="${to('roof')}"><b>roof repairs and guttering</b></a> and the plumbing for kitchen and bathroom renovations. Not sure if it's a job for Pete? <a href="tel:${site.tel}"><b>Call and ask</b></a>.</p>
 </div></section>
 <section class="band pale"><div class="wrap split middle">
