@@ -75,6 +75,14 @@ if ($name === '' || $message === '' || strlen(preg_replace('/\D/', '', $phone) ?
     finish(false, 422, 'Please add your name, a phone number and what needs fixing.');
 }
 
+// Advertising spam: links, or a phone number that isn't Australian. Say why, so a real customer can fix it.
+if (preg_match('~https?://|www\.|\[url|<a\s~i', "$name $message")) {
+    finish(false, 422, 'Please take out any web links and send it again, or call Pete on 0408 229 135.');
+}
+if (!preg_match('/^(?:(?:(?:0011|00)?61)?0?[23478]\d{8}|1[38]00\d{6}|13\d{4}|[2-9]\d{7})$/', preg_replace('/\D/', '', $phone) ?? '')) {
+    finish(false, 422, 'Please check the phone number. It needs to be an Australian number, with the area code if it is a landline.');
+}
+
 // At most 5 messages an hour from one connection.
 $store = "$private/enquiries";
 if (!is_dir($store)) {
