@@ -25,12 +25,12 @@ export const quotes = {
 };
 
 export const pages = {
-  home: { path: '', nav: 'Home', title: 'Plumber Wagga Wagga | Peter Taylor Plumbing & Gas', description: "Local plumber and gas fitter in Wagga Wagga with over 40 years' experience. Drains, hot water, gas and repairs. Call Pete on 0408 229 135." },
-  drains: { path: 'blocked-drains-wagga/', nav: 'Blocked drains', title: 'Blocked Drains Wagga Wagga | Peter Taylor Plumbing', description: 'Blocked drain or toilet in Wagga Wagga? Pete clears it and can put a camera down to find the cause. Free quotes. Call 0408 229 135.' },
-  gas: { path: 'gas-fitter-wagga/', nav: 'Gas fitting', title: 'Gas Fitter Wagga Wagga | Peter Taylor Plumbing & Gas', description: 'Licensed gas fitter in Wagga Wagga for cooktops, heaters, barbecues and gas pipe repairs. Free quotes. Call Pete on 0408 229 135.' },
-  hotwater: { path: 'hot-water-wagga/', nav: 'Hot water', title: 'Hot Water Repairs Wagga Wagga | Peter Taylor Plumbing', description: 'No hot water in Wagga Wagga? Pete repairs, replaces and installs hot water units. Free quotes. Call 0408 229 135.' },
+  home: { path: '', nav: 'Home', title: 'Plumber Wagga Wagga | Peter Taylor Plumbing & Gas', description: 'Local plumber and gas fitter in Wagga Wagga with over 40 years in the trade. Blocked drains, hot water, gas and repairs. Free quotes. Call Pete on 0408 229 135.' },
+  drains: { path: 'blocked-drains-wagga/', nav: 'Blocked drains', title: 'Blocked Drains Wagga Wagga | Peter Taylor Plumbing', description: 'Blocked drain or toilet in Wagga Wagga? Pete can clear it, then put a camera down to find the cause. Free quotes before he starts. Call Pete on 0408 229 135.' },
+  gas: { path: 'gas-fitter-wagga/', nav: 'Gas fitting', title: 'Gas Fitter Wagga Wagga | Peter Taylor Plumbing & Gas', description: 'Licensed gas fitter in Wagga Wagga for cooktops, heaters, barbecues and gas pipe repairs. Over 40 years in the trade. Free quotes. Call Pete on 0408 229 135.' },
+  hotwater: { path: 'hot-water-wagga/', nav: 'Hot water', title: 'Hot Water Repairs Wagga Wagga | Peter Taylor Plumbing', description: 'No hot water in Wagga Wagga, or a leaking unit? Pete repairs, replaces and installs hot water units. Free quotes before he starts. Call Pete on 0408 229 135.' },
   roof: { path: 'roof-repairs-wagga/', nav: 'Roof repairs', title: 'Roof and Gutter Repairs Wagga | Peter Taylor Plumbing', description: 'Leaking metal roof or overflowing gutters in Wagga Wagga? Pete fixes metal roofs and repairs or replaces guttering. Free quotes. Call 0408 229 135.' },
-  reviews: { path: 'reviews/', nav: 'Reviews', title: 'Reviews | Peter Taylor Plumbing & Gas, Wagga Wagga', description: 'Read what Wagga Wagga locals say about Peter Taylor Plumbing and Gas, or leave a Google review of your own.' },
+  reviews: { path: 'reviews/', nav: 'Reviews', title: 'Reviews | Peter Taylor Plumbing & Gas, Wagga Wagga', description: 'Read what Wagga Wagga locals say about Peter Taylor Plumbing and Gas, or leave a Google review of your own. Need a plumber? Call Pete on 0408 229 135.' },
   privacy: { path: 'privacy/', nav: 'Privacy', title: 'Privacy and Cookies | Peter Taylor Plumbing & Gas', description: 'What this website collects when you send a message or visit, how cookies and Google Analytics are used, and how to ask about your details.' },
 };
 
